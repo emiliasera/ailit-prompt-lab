@@ -1,0 +1,813 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>AILit Prompt Lab · v7 allineata al Framework OECD/UE 2026</title>
+<style>
+:root{
+  --ink:#17355f; --ink2:#254d82; --teal:#0d7a6f; --teal2:#e9f6f3;
+  --paper: #ffffff; --card:#ffffff; --line:#d4deea; --muted:#607086;
+  --amber:#9b5d06; --amberbg:#fff6e8; --red:#a43a2b; --redbg:#fff0ed;
+  --shadow:0 8px 24px rgba(23,53,95,.08); --r:14px;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Segoe UI",system-ui,-apple-system,sans-serif;line-height:1.5}
+.wrap{max-width:1080px;margin:auto;padding:24px 18px 52px}
+header{margin-bottom:18px}
+.eyebrow{font-size:12px;letter-spacing:1.8px;text-transform:uppercase;color:var(--teal);font-weight:800}
+h1{font-size:clamp(28px,4vw,42px);line-height:1.05;margin:6px 0 7px;letter-spacing:-.7px}
+.sub{margin:0;color:var(--muted);max-width:760px}
+.flow{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 22px}
+.step{background:#fff;border:1px solid var(--line);padding:6px 10px;border-radius:999px;font-size:12.5px;font-weight:700;color:var(--muted)}
+.step b{color:var(--teal)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}
+@media(max-width:830px){.grid{grid-template-columns:1fr}}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
+.panel h2{font-size:18px;margin:0 0 4px}.panel .help{font-size:13px;color:var(--muted);margin:0 0 14px}
+.field{margin-bottom:13px}.field:last-child{margin-bottom:0}
+label{display:block;font-size:13px;font-weight:750;margin-bottom:5px}
+.hint{font-weight:400;color:var(--muted);font-size:12.5px}
+input,select,textarea{width:100%;font:inherit;color:var(--ink);border:1px solid var(--line);border-radius:10px;background:#fff;padding:10px 11px}
+textarea{min-height:80px;resize:vertical} input:focus,select:focus,textarea:focus{outline:3px solid #bed5ef;outline-offset:1px;border-color:var(--ink2)}
+input.missing,textarea.missing,select.missing{border-color:var(--red);background:#fffafa}
+.levelnote{font-size:12.5px;color:var(--amber);background:var(--amberbg);border:1px solid #edd09b;border-radius:9px;padding:8px 10px;margin-top:7px}
+.ownnote{font-size:12.5px;color:#075f57;background:var(--teal2);border:1px solid #b7dfd8;border-radius:9px;padding:8px 10px;margin-top:7px}
+.drop{border:2px dashed #a8bbd0;border-radius:12px;padding:20px 14px;text-align:center;background:#fbfdff;transition:.15s}
+.drop.drag{border-color:var(--teal);background:var(--teal2)}
+.drop strong{display:block;margin-bottom:3px}.drop small{display:block;color:var(--muted);margin-top:5px}
+input[type=file]{border:0;padding:0;margin-top:9px}
+input[type=checkbox]{width:auto}
+.status{font-size:13px;margin-top:10px;padding:9px 10px;border-radius:9px;display:none}.status.show{display:block}.ok{background:var(--teal2);color:#075f57;border:1px solid #b7dfd8}.warn{background:var(--amberbg);color:#754600;border:1px solid #edd09b}.err{background:var(--redbg);color:var(--red);border:1px solid #efb8ae}
+.extracted{margin-top:12px;border-top:1px solid var(--line);padding-top:12px}
+.tag{display:inline-block;background:var(--teal2);border:1px solid #bee2da;color:#075f57;border-radius:999px;padding:3px 8px;font-size:12px;font-weight:700;margin:2px 4px 2px 0}
+.tag.empty{background:var(--amberbg);border-color:#edd09b;color:#754600}
+.cardline{font-size:13px;margin:7px 0;color:var(--muted)}.cardline b{color:var(--ink)}
+details{margin-top:10px}summary{cursor:pointer;font-size:13px;font-weight:700;color:var(--ink2)}
+button{font:inherit;border-radius:10px;padding:10px 14px;border:1px solid var(--ink);cursor:pointer;font-weight:750}
+.primary{background:var(--ink);color:#fff}.primary:hover{background:var(--ink2)}.ghost{background:#fff;color:var(--ink)}.ghost:hover{background:#f5f8fb}.teal{background:var(--teal);border-color:var(--teal);color:white}
+.btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.outputPanel{margin-top:18px;background:#102747;color:#ecf3ff;border:0}.outputPanel h2{color:white}.outputPanel .help{color:#b9c9dc}
+pre{white-space:pre-wrap;word-break:break-word;font-family:"SFMono-Regular",Consolas,monospace;font-size:13.5px;line-height:1.62;margin:0;background:#0b1e37;border:1px solid #2a4468;border-radius:11px;padding:16px;min-height:260px;max-height:620px;overflow:auto;color:#edf5ff}
+.outputBtns{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.outputBtns .ghost{background:#fff;color:var(--ink);border-color:#fff}
+.anatomy{margin-top:14px;background:#f7faff;color:var(--ink);border-radius:10px;padding:12px;border:1px solid #c9d7e8}.anatomy summary{color:var(--ink)}
+.anatomy-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}@media(max-width:750px){.anatomy-grid{grid-template-columns:1fr}}
+.box{background:#fff;border:1px solid var(--line);border-left:4px solid var(--teal);padding:9px;border-radius:8px;font-size:12.5px}.box b{display:block;font-size:11px;letter-spacing:.7px;color:var(--teal);text-transform:uppercase;margin-bottom:3px}
+.note{font-size:12.5px;color:var(--muted);margin-top:16px;text-align:center}
+.required::after{content:" *";color:var(--red)}
+.modes{display:flex;gap:6px;margin:0 0 12px;flex-wrap:wrap}
+.mode{background:#fff;color:var(--ink2);border:1px solid var(--line);font-size:13px;padding:8px 12px}
+.mode.active{background:var(--ink);color:#fff;border-color:var(--ink)}
+.cmp .row{border-top:1px solid var(--line);padding:7px 0;font-size:12.5px}
+.cmp .row:first-child{border-top:0}
+.cmp .lab{font-weight:750;font-size:12px;text-transform:uppercase;letter-spacing:.6px;color:var(--muted)}
+.cmp .same{color:#075f57;font-weight:750}.cmp .diff{color:var(--red);font-weight:750}
+.cmp .mine{color:var(--muted)}.cmp .off{color:var(--ink)}
+.srcnote{font-size:11.5px;color:var(--muted);margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1>Dalla Competence Card alla progettazione</h1>
+</header>
+
+<div class="flow">
+  <span class="step"><b>1</b> Carica la card</span>
+  <span class="step"><b>2</b> Scegli il livello di progressione</span>
+  <span class="step"><b>3</b> Descrivi il contesto</span>
+  <span class="step"><b>4</b> Definisci il criterio <span style="font-weight:500">(consigliato)</span></span>
+  <span class="step"><b>5</b> Genera e copia</span>
+</div>
+
+<div class="grid">
+  <section class="panel">
+    <h2>1 · Competence Card</h2>
+    <div class="modes">
+      <button id="mFile" class="mode active" type="button" data-mode="file">Carica file</button>
+      <button id="mTesto" class="mode" type="button" data-mode="testo">Copia dalla Gem</button>
+      <button id="mCat" class="mode" type="button" data-mode="catalogo">Costruiscila qui</button>
+      <button id="mImg" class="mode" type="button" data-mode="immagine">Copia dal sito ufficiale</button>
+    </div>
+    <p class="help" id="modeHelp"></p>
+
+    <div id="paneFile">
+      <div class="drop" id="drop">
+        <strong>Trascina qui la Competence Card</strong>
+        oppure seleziona il file
+        <input id="file" type="file" accept=".pdf,.txt,.md" aria-label="File della Competence Card" />
+        <small>PDF, TXT o Markdown. Il file viene letto nel browser e non viene inviato a nessun server.</small>
+      </div>
+    </div>
+
+    <div id="paneTesto" class="hidden">
+      <div class="field">
+        <label for="cardText">Testo della Competence Card</label>
+        <textarea id="cardText" placeholder="Incolla qui la card prodotta dalla Gem EduGem AILit..." style="min-height:150px"></textarea>
+      </div>
+      <div class="btns"><button id="analyzeText" class="ghost" type="button">Analizza il testo</button></div>
+    </div>
+
+    <div id="paneCat" class="hidden">
+      <div class="field"><label for="catAmbito">Ambito AILit</label>
+        <select id="catAmbito">
+          <option value="">— scegli l'ambito —</option>
+          <option>Interagire con l'IA</option>
+          <option>Creare con l'IA</option>
+          <option>Gestire l'IA</option>
+          <option>Plasmare l'IA</option>
+        </select>
+      </div>
+      <div class="field"><label for="catComp">Competenza</label>
+        <select id="catComp"><option value="">— scegli prima l'ambito —</option></select>
+      </div>
+      <div class="btns">
+        <button id="catApply" class="ghost" type="button">Compila la Competence Card</button>
+        <button id="catDownload" class="ghost" type="button">Scarica la card (.txt)</button>
+      </div>
+      <div class="levelnote">Il catalogo usa i testi del PDF italiano ufficiale: formulazione della competenza, codici e testo completo degli enunciati delle conoscenze (senza i riferimenti bibliografici inline), abilità e attitudini collegate e le tre aspettative. Le definizioni ufficiali delle abilità e delle attitudini vengono inoltre integrate nel prompt. Gli esempi «in classe» non sono incorporati nel catalogo: si leggono nel PDF.</div>
+    </div>
+
+    <div id="paneImg" class="hidden">
+      <div class="field">
+        <label for="imgQuery">Incolla qui il testo copiato dal Framework interattivo <span class="hint">basta il titolo della competenza, in italiano o in inglese</span></label>
+        <textarea id="imgQuery" placeholder="Es. Engage with AI 7: Analyse how well the use of an AI system aligns with ethical principles and human values." style="min-height:110px"></textarea>
+      </div>
+      <div class="btns"><button id="imgFind" class="ghost" type="button">Trova la competenza</button></div>
+      <div id="imgHits"></div>
+      <div class="levelnote">Il sito interattivo è tradotto automaticamente e usa termini diversi dal PDF: «Competenze» per le <i>abilità</i>, «Atteggiamenti» per le <i>attitudini</i>, «Di base» per <i>Base</i>, «Modellare l'IA» per <i>Plasmare l'IA</i>. L'app riconosce la competenza in italiano e in inglese, e compila comunque la card con i testi del PDF italiano ufficiale.</div>
+    </div>
+
+    <div id="status" class="status" role="status" aria-live="polite"></div>
+    <div class="btns hidden" id="cmpBtns"><button id="cmpRun" class="ghost" type="button">Confronta con il testo ufficiale</button></div>
+    <div id="cmpOut" class="extracted cmp hidden"></div>
+
+    <div id="summary" class="extracted hidden">
+      <span id="ambitoTag" class="tag"></span>
+      <div class="cardline"><b>Competenza riconosciuta</b><br><span id="competenzaView"></span></div>
+      <div class="cardline"><b>Aspettativa del livello di progressione scelto</b><br><span id="aspettativaView"></span></div>
+      <div class="cardline"><b>Conoscenze, abilità e attitudini</b><br><span id="ksaView"></span></div>
+      <div class="field" id="esempioWrap">
+        <label for="usaEsempio" style="font-weight:600">
+          <input type="checkbox" id="usaEsempio" checked />
+          Usa l'esempio «in classe» del Framework come riferimento di progressione, senza copiarlo meccanicamente
+        </label>
+        <div class="cardline" id="esempioView"></div>
+      </div>
+      <details>
+        <summary>Controlla o correggi i dati estratti</summary>
+        <div class="field" style="margin-top:10px"><label for="ambito">Ambito AILit</label><input id="ambito" type="text"></div>
+        <div class="field"><label for="competenza">Competenza <span class="hint">ambito + numero + formulazione</span></label><textarea id="competenza"></textarea></div>
+        <div class="field"><label for="conoscenze">Conoscenze collegate <span class="hint">codici e testo, es. 1.4, 3.2</span></label><textarea id="conoscenze"></textarea></div>
+        <div class="field"><label for="abilita">Abilità collegate <span class="hint">solo fra le 7 del Framework</span></label><textarea id="abilita"></textarea></div>
+        <div class="field"><label for="attitudini">Attitudini collegate <span class="hint">solo fra le 6 del Framework</span></label><textarea id="attitudini"></textarea></div>
+        <div class="field"><label for="base">Aspettativa · livello Base</label><textarea id="base"></textarea></div>
+        <div class="field"><label for="intermedia">Aspettativa · livello Intermedio</label><textarea id="intermedia"></textarea></div>
+        <div class="field"><label for="avanzata">Aspettativa · livello Avanzato</label><textarea id="avanzata"></textarea></div>
+        <div class="field"><label for="esBase">Esempio «in classe» · Base</label><textarea id="esBase"></textarea></div>
+        <div class="field"><label for="esIntermedia">Esempio «in classe» · Intermedio</label><textarea id="esIntermedia"></textarea></div>
+        <div class="field"><label for="esAvanzata">Esempio «in classe» · Avanzato</label><textarea id="esAvanzata"></textarea></div>
+      </details>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>2 · Il tuo contesto</h2>
+    <p class="help">Compila solo ciò che serve davvero. Le sei componenti del prompt vengono costruite a partire da questi dati.</p>
+
+    <div class="field">
+      <label class="required" for="livello">Livello di progressione AILit per questa competenza</label>
+      <select id="livello">
+        <option value="" selected>— scegli il livello di progressione —</option>
+        <option value="base">Base</option>
+        <option value="intermedia">Intermedio</option>
+        <option value="avanzata">Avanzato</option>
+      </select>
+      <div class="levelnote">Nel Framework Base, Intermedio e Avanzato descrivono la progressione della specifica competenza e non corrispondono a fasce d'età o classi. Scegli in base alle conoscenze e capacità già dimostrate dagli studenti e alla loro precedente esposizione all'IA.</div>
+    </div>
+    <div class="field"><label class="required" for="ordine">Ordine di scuola</label><input id="ordine" placeholder="Es. Scuola primaria"></div>
+    <div class="field"><label class="required" for="classe">Classe / età</label><input id="classe" placeholder="Es. Classe quinta, 10 anni"></div>
+    <div class="field"><label class="required" for="disciplina">Disciplina / area</label><input id="disciplina" placeholder="Es. Storia"></div>
+    <div class="field"><label class="required" for="argomento">Argomento o nodo didattico</label><input id="argomento" placeholder="Es. Civiltà romana · immedesimazione storica"></div>
+    <div class="field">
+      <label class="required" for="traguardo">Traguardo disciplinare</label>
+      <textarea id="traguardo" placeholder="Che cosa devono imparare della tua disciplina? Es. Ricavare informazioni da fonti di tipo diverso e confrontarle."></textarea>
+      <div class="levelnote">È la seconda metà della doppia mira: il traguardo disciplinare resta autentico e centrale, mentre la competenza AILit viene esercitata nel percorso.</div>
+    </div>
+    <div class="field"><label for="prerequisiti">Prerequisiti essenziali</label><textarea id="prerequisiti" placeholder="Es. Gli alunni hanno già studiato..."></textarea></div>
+    <div class="field"><label class="required" for="durata">Durata</label><input id="durata" placeholder="Es. 60 minuti"></div>
+    <div class="field"><label for="risorse">Risorse / modalità</label><input id="risorse" placeholder="Es. Aula, un dispositivo ogni 2 alunni, chat IA con supervisione docente"></div>
+    <div class="field"><label for="vincoliExtra">Vincoli o richieste aggiuntive <span class="hint">(facoltativo)</span></label><textarea id="vincoliExtra" placeholder="Es. attività inclusiva; nessun account individuale; lavoro a coppie..."></textarea></div>
+
+    <div class="field">
+      <label for="criterioMio">Criterio di qualità · consigliato <span class="hint">scritto da te</span></label>
+      <textarea id="criterioMio" placeholder="Considererò efficace l'attività se, al termine, lo studente sarà in grado di…"></textarea>
+      <div class="ownnote">Se lo compili, la frase entra nel prompt parola per parola e resta una decisione professionale del docente. Se lo lasci vuoto, l'app non inventa un criterio aggiuntivo: usa direttamente l'aspettativa AILit ufficiale del livello scelto come riferimento per rendere osservabile l'apprendimento.</div>
+    </div>
+
+    <div class="btns">
+      <button id="generate" class="teal" type="button">Genera il prompt</button>
+      <button id="reset" class="ghost" type="button">Azzera</button>
+    </div>
+    <div id="formStatus" class="status" role="status" aria-live="polite"></div>
+  </section>
+</div>
+
+<section id="outputPanel" class="panel outputPanel hidden">
+  <h2>3 · Prompt pronto</h2>
+  <p class="help">Copialo in Gemini o nella chat IA che preferisci. Puoi modificarlo liberamente prima dell'invio.</p>
+  <pre id="out"></pre>
+  <div class="outputBtns">
+    <button id="copy" class="ghost" type="button">Copia il prompt</button>
+    <button id="download" class="ghost" type="button">Scarica .txt</button>
+  </div>
+  <details class="anatomy">
+    <summary>Mostra come l'app ha costruito le 6 parti del prompt</summary>
+    <div id="anatomyGrid" class="anatomy-grid"></div>
+  </details>
+</section>
+
+<p class="srcnote" style="max-width:760px;margin:18px auto 0">Testi del Framework riprodotti da OECD / Unione europea (2026), <i>Empowering learners for the age of AI: An AI literacy framework for primary and secondary education</i>, OECD Publishing, Paris, https://doi.org/10.1787/65cd27d4-en — edizione italiana <i>Preparare gli studenti all'era dell'IA</i>, licenza CC BY 4.0. Il catalogo incorpora il testo completo degli enunciati delle conoscenze (con i riferimenti bibliografici inline omessi) e le definizioni del Framework per abilità e attitudini; in caso di discrepanza fra originale inglese e traduzione, fa fede l'originale.</p>
+<p class="srcnote" style="max-width:760px;margin:8px auto 0">Il presente strumento è un adattamento di un'opera originale dell'OCSE e dell'Unione europea. Le opinioni espresse e le argomentazioni utilizzate in questo adattamento non devono essere riportate come rappresentative delle posizioni ufficiali dell'OCSE, dei suoi paesi membri o dell'Unione europea.</p>
+<p class="srcnote" style="max-width:760px;margin:8px auto 0"><b>Attribuzione dello strumento:</b> © 2026 Emilia Sera · <a href="https://www.edugem.it" target="_blank" rel="noopener noreferrer">www.edugem.it</a>.</p>
+<p class="srcnote" style="max-width:760px;margin:8px auto 0">AILit Prompt Lab è distribuito con licenza <a href="https://creativecommons.org/licenses/by-nd/4.0/deed.it" target="_blank" rel="noopener noreferrer">Creative Commons Attribuzione – Non opere derivate 4.0 Internazionale (CC BY-ND 4.0)</a>. È consentita la condivisione e la redistribuzione del file originale, senza modifiche, mantenendo l’attribuzione: <b>Emilia Sera – www.edugem.it</b>.</p>
+<p class="note">La Competence Card ancora il prompt al Framework; le decisioni didattiche restano del docente. Il criterio di qualità è consigliato: se non viene inserito, l'app usa direttamente l'aspettativa AILit ufficiale come riferimento. Verifica sempre l'output con l'AILit Check prima dell'uso in classe.</p>
+</div>
+
+<script type="module">
+const $ = id => document.getElementById(id);
+
+/* PDF.js viene caricato in background.
+   IMPORTANTE: non usiamo top-level await, così l'interfaccia e tutti i pulsanti
+   restano immediatamente attivi anche se il CDN è lento, bloccato o offline. */
+let pdfjsLib = null;
+let pdfjsError = null;
+const pdfjsReady = import('https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.min.mjs')
+  .then(lib => {
+    pdfjsLib = lib;
+    pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.4.168/pdf.worker.min.mjs';
+    return lib;
+  })
+  .catch(e => {
+    pdfjsError = e;
+    console.warn('PDF.js non disponibile', e);
+    return null;
+  });
+
+async function ensurePdfJs(timeoutMs=6000){
+  if(pdfjsLib) return pdfjsLib;
+  const timeout = new Promise(resolve => setTimeout(() => resolve(null), timeoutMs));
+  const lib = await Promise.race([pdfjsReady, timeout]);
+  if(lib) return lib;
+  throw new Error('La lettura PDF non è disponibile in questo momento. Puoi usare TXT/Markdown oppure «Copia dalla Gem» e incollare la Competence Card.');
+}
+
+/* ---------- normalizzazione ---------- */
+function norm(s){
+  return (s||'').replace(/\u00ad/g,'').replace(/\r/g,'')
+    .replace(/[\u201c\u201d\u201e\u00ab\u00bb]/g,'"')   // virgolette uniformate
+    .replace(/[\u2018\u2019]/g,"'")
+    .replace(/[ \t]+/g,' ').replace(/\n{3,}/g,'\n\n').trim();
+}
+function clean(s){
+  return norm(s)
+    .replace(/^[-•●▪◦#*_\s]+/,'')      // bullet e markdown iniziali
+    .replace(/[*_]{1,3}/g,'')           // grassetti e corsivi markdown
+    .replace(/^:\s*/,'')                // due punti residui dell'intestazione
+    .replace(/\s+\d+(?:,\s*\d+)*\.?\s*$/,'') // citazioni numeriche del notebook
+    .trim();
+}
+
+/* ---------- ricerca marcatori ----------
+   1) tentativo ancorato a inizio riga (TXT/MD)
+   2) fallback maiuscolo (PDF: una riga per pagina)
+   strict=true per i marcatori di FINE sezione: solo maiuscolo, così la parola
+   "esempio" o "abilità" dentro il testo non chiude la sezione in anticipo. */
+function esc(s){ return s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&'); }
+function findMarker(text, marker, from=0, strict=false){
+  const slice = text.slice(from);
+  const flags = strict ? '' : 'i';
+  const anchored = new RegExp('(?:^|\\n)[\\s#*_\\-•●▪◦]*'+esc(marker)+'\\b[\\s:*_"\\-–]*', flags);
+  let m = anchored.exec(slice);
+  if(!m){
+    const bare = new RegExp('[\\s#*_\\-•●▪◦]*'+esc(marker)+'\\b[\\s:*_"\\-–]*'); // case-sensitive
+    m = bare.exec(slice);
+  }
+  return m ? { start: from+m.index, end: from+m.index+m[0].length } : null;
+}
+function sectionAny(text, starts, ends){
+  let hit = null;
+  for(const s of (Array.isArray(starts)?starts:[starts])){
+    const h = findMarker(text, s);
+    if(h){ hit = h; break; }
+  }
+  if(!hit) return '';
+  let to = text.length;
+  for(const e of ends){
+    const h = findMarker(text, e, hit.end, true);
+    if(h && h.start < to) to = h.start;
+  }
+  return norm(text.slice(hit.end, to));
+}
+function blockText(sec, max=5){
+  return sec.split('\n').map(clean).filter(Boolean).slice(0,max).join(' ');
+}
+function firstLine(sec){
+  const l = sec.split('\n').map(clean).filter(Boolean);
+  return l[0] || '';
+}
+function joinLines(sec, max=6){
+  return sec.split('\n').map(clean).filter(Boolean).slice(0,max).join(' · ');
+}
+/* unisce le righe di una sezione tenendo separati gli enunciati che iniziano
+   con un codice (1.4, 3.2...) e ricucendo le righe spezzate a capo */
+function joinStatements(sec, max=30){
+  const lines = sec.split('\n').map(clean).filter(Boolean).slice(0,max);
+  let out='';
+  lines.forEach(l=>{
+    if(!out) out=l;
+    else if(/^\d\.\d/.test(l) || /^[-•]/.test(l)) out += ' · ' + l;
+    else out += ' ' + l;
+  });
+  return out;
+}
+
+/* ---------- parsing della Competence Card ---------- */
+const M = {
+  ambito:['AMBITO AILit','AMBITO'],
+  comp:['COMPETENZA'],
+  con:['CONOSCENZE COLLEGATE','CONOSCENZE'],
+  abi:['ABILITÀ COLLEGATE','ABILITA COLLEGATE','ABILITÀ','ABILITA'],
+  att:['ATTITUDINI COLLEGATE','ATTITUDINI'],
+  base:['ASPETTATIVA · LIVELLO BASE','ASPETTATIVA LIVELLO BASE','ASPETTATIVA BASE'],
+  inter:['ASPETTATIVA · LIVELLO INTERMEDIO','ASPETTATIVA LIVELLO INTERMEDIO','ASPETTATIVA INTERMEDIA','ASPETTATIVA INTERMEDIO'],
+  adv:['ASPETTATIVA · LIVELLO AVANZATO','ASPETTATIVA LIVELLO AVANZATO','ASPETTATIVA AVANZATA','ASPETTATIVA AVANZATO'],
+  // 'ESEMPI' è prefisso di 'ESEMPIO': copre singolare e plurale
+  esempio:['ESEMPI','ESEMPIO']
+};
+const ALL = [...M.comp,...M.con,...M.abi,...M.att,...M.base,...M.inter,...M.adv,...M.esempio];
+
+/* i tre esempi "in classe" sono etichettati per livello */
+/* Dopo gli esempi la card continua con livello scelto, contesto, fonte e firma:
+   queste intestazioni chiudono l'ultima sezione. */
+const TAIL = /(?:^|\n)\s*(?:LIVELLO SCELTO|CONTESTO DEL DOCENTE|Fonte[^\n]{0,40}:|Scheda prodotta con|\[ ?Gem progettata|\[ ?Prompt generato)/;
+function tailCut(sec){
+  const m = TAIL.exec(sec);
+  return m ? sec.slice(0, m.index) : sec;
+}
+function parseExamples(text){
+  // riconosce sia ESEMPIO "IN CLASSE" BASE sia ESEMPIO ... (livello Base)
+  const re = /ESEMPI[OA]?[^\n]{0,80}?\b(BASE|INTERMEDI[OA]|AVANZAT[OA])\b[\s:*_"()\-–]*/gi;
+  const hits = [...text.matchAll(re)].filter(m => /ESEMPI/.test(m[0]));
+  const out = {};
+  hits.forEach((m,i)=>{
+    const start = m.index + m[0].length;
+    const end = (i+1 < hits.length) ? hits[i+1].index : text.length;
+    const lv = m[1].toUpperCase();
+    const key = lv.startsWith('BASE') ? 'base' : lv.startsWith('INTERMEDI') ? 'intermedia' : 'avanzata';
+    const val = blockText(tailCut(text.slice(start, end)), 8);
+    if(val && !out[key]) out[key] = val;
+  });
+  return out;
+}
+
+function parseCard(text){
+  text = norm(text);
+  const ex = parseExamples(text);
+  return {
+    ambito:     firstLine(sectionAny(text, M.ambito, ALL)),
+    competence: pickCompetence(sectionAny(text, M.comp, [...M.con,...M.abi,...M.att])),
+    conoscenze: joinStatements(sectionAny(text, M.con, [...M.abi,...M.att,...M.base,...M.esempio])),
+    abilita:    joinLines(sectionAny(text, M.abi, [...M.att,...M.base,...M.esempio]), 4),
+    attitudini: joinLines(sectionAny(text, M.att, [...M.base,...M.inter,...M.adv,...M.esempio]), 4),
+    base:       blockText(sectionAny(text, M.base,  [...M.inter,...M.adv,...M.esempio])),
+    intermedia: blockText(sectionAny(text, M.inter, [...M.adv,...M.esempio])),
+    avanzata:   blockText(tailCut(sectionAny(text, M.adv,   [...M.esempio]))),
+    esBase:       ex.base || '',
+    esIntermedia: ex.intermedia || '',
+    esAvanzata:   ex.avanzata || ''
+  };
+}
+function pickCompetence(sec){
+  const ls = sec.split('\n').map(clean).filter(Boolean);
+  const i = ls.findIndex(l=>/^(Interagire con l'IA|Creare con l'IA|Gestire l'IA|Plasmare l'IA)\s*\d+\s*[:\-–]/.test(l));
+  if(i>-1){
+    /* la formulazione può andare a capo: ricuci finché la frase non si chiude */
+    let out=ls[i];
+    for(let j=i+1;j<ls.length && j<i+4;j++){
+      if(/[.:;]$/.test(out)) break;
+      out += ' ' + ls[j];
+    }
+    return out.replace(/"/g,'').trim();
+  }
+  const q = sec.match(/"([^"]{20,})"/);
+  if(q) return clean(q[1]);
+  const lines = sec.split('\n').map(clean).filter(Boolean)
+    .filter(x => !/^(numero e )?formulazione|riporta fedelmente/i.test(x));
+  if(!lines.length) return '';
+  /* la formulazione del Framework va spesso a capo: ricuci le righe finché la
+     frase non si chiude con un punto */
+  let out = lines[0];
+  for(let i=1;i<lines.length && i<4;i++){
+    if(/[.:;]$/.test(out)) break;
+    out += ' ' + lines[i];
+  }
+  return out;
+}
+
+/* ---------- lettura file ---------- */
+async function readPdf(file){
+  const lib = await ensurePdfJs();
+  const data = new Uint8Array(await file.arrayBuffer());
+  const pdf = await lib.getDocument({data}).promise;
+  let txt='';
+  for(let p=1;p<=pdf.numPages;p++){
+    const page = await pdf.getPage(p);
+    const content = await page.getTextContent();
+    txt += content.items.map(i=>i.str).join(' ')+'\n';
+  }
+  return txt;
+}
+async function readFile(file){
+  return file.name.split('.').pop().toLowerCase()==='pdf' ? await readPdf(file) : await file.text();
+}
+
+/* ---------- UI ---------- */
+function status(msg,type='ok'){ const s=$('status'); s.className='status show '+type; s.textContent=msg; }
+function formStatus(msg,type='err'){
+  const s=$('formStatus');
+  if(!msg){ s.className='status'; s.textContent=''; return; }
+  s.className='status show '+type; s.textContent=msg;
+}
+const CARD_FIELDS=['ambito','competenza','conoscenze','abilita','attitudini','base','intermedia','avanzata','esBase','esIntermedia','esAvanzata'];
+function populate(p){
+  $('ambito').value=p.ambito||''; $('competenza').value=p.competence||'';
+  $('conoscenze').value=p.conoscenze||''; $('abilita').value=p.abilita||''; $('attitudini').value=p.attitudini||'';
+  $('base').value=p.base||''; $('intermedia').value=p.intermedia||''; $('avanzata').value=p.avanzata||'';
+  $('esBase').value=p.esBase||''; $('esIntermedia').value=p.esIntermedia||''; $('esAvanzata').value=p.esAvanzata||'';
+  $('summary').classList.remove('hidden');
+  updateViews();
+}
+function byLevel(base,inter,adv){
+  const l=$('livello').value;
+  if(l==='base') return (base||'').trim();
+  if(l==='intermedia') return (inter||'').trim();
+  if(l==='avanzata') return (adv||'').trim();
+  return '';
+}
+function currentExpectation(){ return byLevel($('base').value,$('intermedia').value,$('avanzata').value); }
+function currentExample(){ return byLevel($('esBase').value,$('esIntermedia').value,$('esAvanzata').value); }
+function updateViews(){
+  const amb=$('ambito').value.trim();
+  const tag=$('ambitoTag');
+  tag.textContent = amb || 'Ambito da completare';
+  tag.className = 'tag'+(amb?'':' empty');
+  $('competenzaView').textContent = $('competenza').value.trim() || 'Competenza non riconosciuta — compilala tu qui sotto';
+  $('aspettativaView').textContent = currentExpectation() || ($('livello').value ? 'Aspettativa non riconosciuta per questo livello' : 'Scegli un livello di progressione');
+  const ksa=[$('conoscenze').value.trim(),$('abilita').value.trim(),$('attitudini').value.trim()].filter(Boolean);
+  $('ksaView').textContent = ksa.length ? ksa.join(' | ') : 'Non riconosciute — puoi aggiungerle qui sotto';
+  const ex=currentExample();
+  $('esempioWrap').classList.toggle('hidden', !ex);
+  $('esempioView').textContent = ex || '';
+}
+function analyze(text, source){
+  const p = parseCard(text);
+  populate(p);
+  const okCore = p.competence && (p.base||p.intermedia||p.avanzata);
+  $('cmpBtns').classList.remove('hidden');
+  if(okCore) status('Competence Card letta. Controlla i dati riconosciuti — in particolare che le tre aspettative siano nell\'ordine Base, Intermedio, Avanzato — poi compila il contesto.','ok');
+  else status('Ho letto '+source+', ma alcuni campi non sono stati riconosciuti. Aprili in «Controlla o correggi i dati estratti» e completali a mano.','warn');
+}
+
+$('file').addEventListener('change', async e=>{
+  const f=e.target.files[0]; if(!f) return;
+  status('Sto leggendo la Competence Card…','warn');
+  try{ analyze(await readFile(f), 'il file'); }
+  catch(err){ status(err.message || 'Non riesco a leggere questo file. Prova con «Copia dalla Gem» e incolla il contenuto della card.','err'); }
+});
+['dragenter','dragover'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.add('drag')}));
+['dragleave','drop'].forEach(ev=>$('drop').addEventListener(ev,e=>{e.preventDefault();$('drop').classList.remove('drag')}));
+$('drop').addEventListener('drop',e=>{
+  const f=e.dataTransfer.files[0]; if(!f) return;
+  const dt=new DataTransfer(); dt.items.add(f); $('file').files=dt.files;
+  $('file').dispatchEvent(new Event('change'));
+});
+$('analyzeText').addEventListener('click',()=>{
+  const t=$('cardText').value.trim();
+  if(!t){ status('Incolla prima il testo della Competence Card.','warn'); return; }
+  analyze(t,'il testo incollato');
+});
+[...CARD_FIELDS,'livello'].forEach(id=>$(id).addEventListener(id==='livello'?'change':'input',updateViews));
+
+/* ---------- costruzione del prompt ---------- */
+const REQ={ordine:'Ordine di scuola',classe:'Classe / età',disciplina:'Disciplina',argomento:'Argomento',traguardo:'Traguardo disciplinare',durata:'Durata'};
+function requiredOK(){
+  Object.keys(REQ).forEach(id=>$(id).classList.remove('missing'));
+  $('livello').classList.remove('missing');
+  const missing=[];
+  Object.keys(REQ).forEach(id=>{ if(!$(id).value.trim()){ missing.push(REQ[id]); $(id).classList.add('missing'); } });
+  if(!$('ambito').value.trim()) missing.unshift('Ambito AILit');
+  if(!$('competenza').value.trim()) missing.unshift('Competenza AILit');
+  if(!$('conoscenze').value.trim()) missing.push('Conoscenze collegate');
+  if(!$('abilita').value.trim()) missing.push('Abilità collegate');
+  if(!$('attitudini').value.trim()) missing.push('Attitudini collegate');
+  if(!$('livello').value){ missing.unshift('Livello di progressione AILit'); $('livello').classList.add('missing'); }
+  else if(!currentExpectation()) missing.unshift('Aspettativa AILit del livello scelto');
+  if(missing.length){ formStatus('Completa prima: '+missing.join(', ')+'.'); return false; }
+  formStatus(''); return true;
+}
+function build(){
+  if(!requiredOK()) return;
+  const v = id => $(id).value.trim();
+  const ambito=v('ambito'), comp=v('competenza'), exp=currentExpectation();
+  const livello=$('livello').options[$('livello').selectedIndex].text;
+  const con=v('conoscenze'), abi=v('abilita'), att=v('attitudini');
+  const traguardo=v('traguardo'), mio=v('criterioMio');
+  const esempio = $('usaEsempio').checked ? currentExample() : '';
+  const cOff = guessComp();
+  const abiDettaglio = frameworkDefinitions(abi, ABILITA_DEF, cOff ? cOff.abi : null);
+  const attDettaglio = frameworkDefinitions(att, ATTITUDINI_DEF, cOff ? cOff.att : null);
+
+  const ruolo=`Agisci come progettista didattico esperto di ${v('disciplina')}, ${v('ordine')} e alfabetizzazione all'IA secondo l'AILit Framework OECD/Unione europea 2026. Progetta mantenendo centrali l'agency dello studente, il giudizio critico, l'uso etico e la coerenza fra traguardo disciplinare e competenza AILit.`;
+
+  let compito=`Progetta un'attività didattica su “${v('argomento')}” con una doppia mira esplicita:\n`;
+  compito+= `1. Traguardo disciplinare: ${traguardo}\n`;
+  compito+= `2. Competenza AILit (ambito: ${ambito}): “${comp}”\n`;
+  compito+=`Il traguardo disciplinare deve restare autentico e centrale. Integra esplicitamente conoscenze sull'IA quando sono necessarie per sviluppare la competenza AILit scelta; evita invece che l'attività si riduca alla semplice dimostrazione o all'uso strumentale di un tool.`;
+
+  let contesto=`Destinatari: ${v('classe')}, ${v('ordine')}. Disciplina/area: ${v('disciplina')}. Durata: ${v('durata')}.`;
+  if(v('prerequisiti')) contesto+=` Prerequisiti: ${v('prerequisiti')}.`;
+  if(v('risorse')) contesto+=` Risorse e modalità disponibili: ${v('risorse')}.`;
+  contesto+=` Il livello di progressione AILit scelto per questa specifica competenza è ${livello}. L'aspettativa sugli studenti da assumere come riferimento è: “${exp}”.`;
+  contesto+=`\nSecondo il Framework, questa competenza mobilita le seguenti conoscenze, abilità e attitudini:\n- CONOSCENZE COLLEGATE: ${con}`;
+  contesto+=`\n- ABILITÀ COLLEGATE E SIGNIFICATO NEL FRAMEWORK:\n${abiDettaglio}`;
+  contesto+=`\n- ATTITUDINI COLLEGATE E SIGNIFICATO NEL FRAMEWORK:\n${attDettaglio}`;
+  contesto+=`\nProgetta l'attività in modo che le conoscenze collegate siano realmente mobilitate e che abilità e attitudini siano esercitate attraverso azioni osservabili dello studente, non soltanto nominate nella descrizione.`;
+  if(esempio){
+    contesto+=`\nPer questo livello il Framework propone il seguente esempio “in classe”: “${esempio}”. Usalo esclusivamente come riferimento per comprendere la progressione e la complessità dell'aspettativa. Non copiarlo meccanicamente: progetta una contestualizzazione originale, coerente con la mia disciplina, i miei studenti, le linee guida e i vincoli indicati.`;
+  }
+
+  let vincoli=`Preserva l'agency dello studente. L'IA può svolgere, automatizzare o potenziare parti del compito quando ciò è coerente con la competenza AILit scelta e con il traguardo disciplinare; non deve però sostituire il ragionamento che costituisce l'apprendimento atteso. Quando pertinente, lo studente deve decidere consapevolmente cosa affidare all'IA, monitorarne gli output, intervenire e motivare le proprie scelte. Prevedi almeno un'evidenza in cui lo studente verifica, confronta, spiega, rivede o giustifica una decisione. Non equiparare l'alfabetizzazione all'IA al semplice uso di uno strumento: se la competenza può essere sviluppata senza interazione diretta degli studenti con un sistema IA, non forzarne l'uso. Non utilizzare dati personali o identificabili. La supervisione educativa resta al docente; le decisioni che costituiscono evidenza della competenza AILit devono essere assunte e motivate dagli studenti, in misura adeguata al livello di progressione scelto.`;
+  if(v('vincoliExtra')) vincoli+=` Rispetta inoltre questi vincoli specifici: ${v('vincoliExtra')}.`;
+
+  const verificaFinale = mio
+    ? `una breve verifica finale di coerenza che mostri dove sono osservabili il traguardo disciplinare, l'aspettativa AILit e il criterio di qualità definito dal docente`
+    : `una breve verifica finale di coerenza che mostri dove sono osservabili il traguardo disciplinare e l'aspettativa AILit ufficiale`;
+  const formato=`Restituisci la proposta in una tabella con queste colonne: Fase | Tempo | Cosa fa lo studente | Ruolo dell'IA | Ruolo del docente | Materiali/Risorse | Evidenza disciplinare | Evidenza AILit. Dopo la tabella aggiungi: (a) una consegna pronta da dare agli studenti; (b) se è previsto l'uso diretto dell'IA da parte loro, un esempio di prompt adeguato al contesto e al livello; (c) ${verificaFinale}.`;
+
+  const criterio = mio
+    ? `Il criterio di qualità è definito dal docente e va rispettato alla lettera: “${mio}”. Considera efficace l'attività soltanto se questo criterio è osservabile insieme al traguardo disciplinare e se è coerente con l'aspettativa AILit “${exp}”. Fai in modo che lo studente produca una scelta, un comportamento, una revisione, una spiegazione o un prodotto che permetta di verificarlo. Se la proposta non rende il criterio chiaramente osservabile, rivedila prima di restituirla.`
+    : `Il docente non ha definito un criterio di qualità aggiuntivo. Non inventarne uno. Usa direttamente come riferimento l'aspettativa AILit ufficiale del livello scelto: “${exp}”. Rendi osservabile questa aspettativa attraverso una scelta, un comportamento, una revisione, una spiegazione o un prodotto dello studente, insieme all'evidenza del traguardo disciplinare.`;
+
+  const prompt=['RUOLO',ruolo,'','COMPITO',compito,'','CONTESTO AILit E DIDATTICO',contesto,'','VINCOLI',vincoli,'','FORMATO',formato,'','CRITERIO DI QUALITÀ',criterio].join('\n');
+  $('out').textContent=prompt;
+  $('anatomyGrid').innerHTML=[['Ruolo',ruolo],['Compito',compito],['Contesto AILit e didattico',contesto],['Vincoli',vincoli],['Formato',formato],[mio?'Criterio (docente)':'Criterio (aspettativa AILit)',criterio]]
+    .map(([k,t])=>`<div class="box"><b>${k}</b>${escapeHtml(t)}</div>`).join('');
+  $('outputPanel').classList.remove('hidden');
+  $('outputPanel').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function escapeHtml(s){ return s.replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m])); }
+
+$('generate').addEventListener('click',build);
+$('usaEsempio').addEventListener('change',()=>{});
+$('copy').addEventListener('click',async()=>{
+  try{ await navigator.clipboard.writeText($('out').textContent);
+    $('copy').textContent='Copiato'; setTimeout(()=>$('copy').textContent='Copia il prompt',1400);
+  }catch{ alert('Seleziona e copia manualmente il testo.'); }
+});
+$('download').addEventListener('click',()=>{
+  const blob=new Blob([$('out').textContent],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='prompt_AILit.txt'; a.click(); URL.revokeObjectURL(a.href);
+});
+$('reset').addEventListener('click',()=>{ if(confirm('Azzero tutti i campi?')) location.reload(); });
+
+/* ---------- catalogo ufficiale del Framework ---------- */
+const KTXT = {"1.1": "L'intelligenza artificiale non è umana. I sistemi IA utilizzano algoritmi per combinare procedure dettagliate con inferenze statistiche (ad esempio, pesi e bias) al fine di elaborare dati, individuare pattern e generare output basati su probabilità.", "1.2": "Le macchine \"apprendono\" deducendo come generare output in risposta ai pattern presenti nei dati su cui sono state addestrate e alle nuove informazioni che ricevono. Lo fanno con livelli variabili di autonomia, adattabilità e accuratezza. Questi output possono assumere la forma di previsioni, contenuti o raccomandazioni che influenzano ambienti fisici o virtuali.", "1.3": "La GenAI utilizza le probabilità per generare output avanzati in vari formati (ad esempio, testo, audio, immagini), ma manca di comprensione e intenzioni autentiche, che sono tipiche dell'essere umano.", "1.4": "Esistono molti tipi di sistemi IA, che funzionano in modo diverso a seconda dello scopo, della programmazione e dei dati di addestramento. A seconda del tipo di strumento, gli utenti possono essere consapevoli di interagire con l'IA; in altri casi, i sistemi IA possono operare in background o come parte di un altro strumento e la loro influenza non è così evidente.", "1.5": "Per soddisfare il suo fabbisogno di potenza di calcolo, l'intelligenza artificiale richiede risorse significative, come energia, minerali e acqua. L'energia e le infrastrutture necessarie per sviluppare e mantenere i sistemi IA contribuiscono all'aumento delle emissioni di carbonio. L'impatto dell'IA sulla sostenibilità a lungo termine, sia positivo che negativo, dipende in larga misura dalle modalità di implementazione e di utilizzo di questa tecnologia.", "2.1": "La creazione e la manutenzione dei sistemi IA per la progettazione degli algoritmi, la raccolta, la gestione, la valutazione e l'etichettatura dei dati e la moderazione dei contenuti dannosi, sono basate sugli esseri umani. Questi sistemi rispecchiano le scelte, le ipotesi e le pratiche lavorative umane e sono plasmati da condizioni globali non paritarie.", "2.2": "L'IA viene addestrata su vasti set di dati provenienti da informazioni disponibili pubblicamente, contenuti generati dagli utenti, database selezionati e/o dati del mondo reale raccolti tramite sensori, interazioni e sistemi digitali. Questi set di dati possono includere materiali protetti da copyright, dati sintetici, informazioni non verificate, nonché dati privati e pubblici ottenuti in modo non etico o non consensuale.", "2.3": "Durante le interazioni con gli utenti, i sistemi IA possono raccogliere dati che influenzano decisioni, processi e output in tempo reale.", "2.4": "I sistemi IA vengono addestrati a identificare pattern tra gli elementi dei dati che gli esseri umani selezionano, classificano e prioritizzano. Questo addestramento può prevedere anche reinforcement learning, in cui i sistemi IA migliorano le prestazioni attraverso interazioni basate su tentativi ed errori in ambienti basati su feedback e ricompense.", "2.5": "Nei sistemi IA sono intrinsecamente presenti bias, che possono anche riflettere i bias sociali incorporati nei dati di addestramento o nella progettazione degli algoritmi. Gli esseri umani possono aumentare o mitigare questi bias nei sistemi IA in modo accidentale o deliberato durante le fasi di progettazione, sviluppo, test o utilizzo dell'IA. Ciò può avere conseguenze di vasta portata per i singoli utenti e per intere società.", "3.1": "L'IA è in grado di svolgere attività come il riconoscimento di pattern, l'automazione e la creazione di contenuti. Manca di emozioni, ragionamento etico, pensiero critico, contestualità e originalità, sebbene nei suoi output li simuli.", "3.2": "La capacità dell'IA generativa, soprattutto dei Large Language Model (LLM), di produrre contenuti altamente avanzati può rendere difficile distinguere tra dati veri e falsi, aumentando i rischi correlati a disinformazione, \"allucinazioni\", travisamenti e manipolazioni.", "3.3": "I sistemi IA possono produrre output diversi in risposta allo stesso input, a seconda dell'input stesso e del modo in cui il sistema IA è progettato per selezionare o prioritizzare caratteristiche e parametri specifici.", "3.4": "I sistemi IA e gli algoritmi su cui si basano operano con diversi gradi di trasparenza e interpretabilità. In alcuni casi, potrebbe essere possibile determinare in che modo un algoritmo è ottimizzato per particolari variabili e risultati. Altre volte, invece, è difficile o addirittura impossibile.", "4.1": "I sistemi IA possono influenzare le decisioni in molti ambiti della vita quotidiana. Vengono utilizzati sempre più spesso per attività che hanno effetti positivi e negativi, come il filtraggio delle informazioni, le raccomandazioni, le classificazioni e il riconoscimento di schemi. In ogni caso, gli esseri umani devono esercitare la propria capacità di agire e mantenere la facoltà di prendere decisioni intenzionali e autonome.", "4.2": "I sistemi IA devono essere compresi, verificati e regolamentati per garantire che il loro utilizzo massimizzi i benefici e riduca al minimo i danni per le persone e la società.", "4.3": "La progettazione responsabile ed etica dell'IA comprende l'equità, la trasparenza, la spiegabilità, la responsabilità, il rispetto della privacy e il rispetto delle leggi."};
+const ABILITA_DEF = {"pensiero critico": "Valutare l'uso dell'IA e i contenuti generati dalla stessa in termini di accuratezza, equità e pregiudizi al fine di prendere decisioni consapevoli ed etiche.", "collaborazione": "Guidare le interazioni con l'IA comunicando in modo chiaro, fornendo feedback e gestendo le attività condivise.", "creatività": "Utilizzare l'IA per sviluppare idee originali e riflettere su di esse o trovarne di nuove.", "capacità di risoluzione dei problemi": "Decidere se, quando e come utilizzare l'IA valutandone le capacità, i rischi e le implicazioni etiche.", "pensiero computazionale": "Scomporre i problemi e fornire istruzioni in modo da consentire ai sistemi IA di contribuire efficacemente alle soluzioni.", "comunicazione": "Descrivere il funzionamento dell'IA in modo da promuovere la trasparenza, evitare l'antropomorfismo e incoraggiare un uso responsabile.", "consapevolezza di sé e sociale": "Riconoscere in che modo l'IA influenza le scelte personali, le relazioni e le comunità e riflettere sui suoi più ampi impatti sociali e ambientali."};
+const ATTITUDINI_DEF = {"capacità di riflessione": "Gli studenti mettono in discussione le ipotesi e le narrazioni relative all'uso dell'IA per stabilire in che modo l'intelligenza artificiale potrebbe influire sulla loro vita. Valutano in modo critico gli strumenti IA e i relativi output, soppesano le opportunità e i rischi derivanti dal suo utilizzo e verificano le nuove affermazioni basandosi su ragionamenti e prove. Adottano un approccio perspicace per valutare le nuove tecnologie in diversi casi d'uso.", "senso di responsabilità": "Gli studenti riflettono attentamente sul modo in cui utilizzano l'IA e riconoscono di essere responsabili delle proprie scelte. Prendono in considerazione gli effetti delle loro azioni, sia previsti che imprevisti, e si impegnano a prevenire le conseguenze negative sulle persone e sull'ambiente. Inoltre, comprendono l'importanza della trasparenza e dei processi decisionali consapevoli in merito all'uso dell'IA, compresa la scelta di non utilizzarla.", "curiosità": "Gli studenti desiderano scoprire ciò che oggi l'IA può o non può fare e come potrebbe evolversi in futuro. Vogliono capire in che modo questa tecnologia influisce sulla propria vita personale e sulla loro futura carriera. Considerano l'apprendimento come un processo continuo e accolgono con favore la sperimentazione, convinti che le scoperte significative derivino dall'esplorazione.", "innovatività": "Gli alunni cercano di utilizzare l'IA per affrontare le difficoltà del mondo reale e cogliere nuove opportunità. Sperimentano, provano approcci diversi e pensano in modo creativo per risolvere i problemi. Anziché semplici utilizzatori di soluzioni tecnologiche diverse, si considerano utenti consapevoli, responsabili delle decisioni e creatori attivi in un mondo caratterizzato dall'IA. Riconoscono il potenziale dell'intelligenza artificiale come potente strumento per la propria vita e le loro comunità.", "adattabilità": "Quando lavorano con l'IA, gli alunni dimostrano perseveranza e flessibilità. Sono aperti a idee e prospettive diverse. Sanno come riformulare i problemi e gli approcci in risposta a output distorti da pregiudizi e a comportamenti imprevedibili. Anziché limitarsi ad accettare il risultato fornito da uno strumento IA, gli studenti capaci di adattarsi comprendono che l'apprendimento basato sull'IA è un processo iterativo, plasmato dai feedback e dalla revisione. Riconoscono che esistono svariati possibili modi per risolvere un problema.", "empatia": "Gli studenti esaminano attentamente l'impatto dell'IA sugli individui, sulle comunità e sull'ambiente. Soppesano le potenziali opportunità e i rischi derivanti dall'utilizzo di questa tecnologia dal punto di vista dei suoi possibili effetti, comprendendo il fatto che possa produrre risultati indesiderati che variano a seconda dei diversi gruppi di persone. Inoltre, valutano l'effetto che gli strumenti IA possono avere sulla propria salute mentale e sul benessere delle altre persone. Quando valutano se o come utilizzare l'IA, adottano il punto di vista altrui e riflettono sulle implicazioni etiche delle loro scelte nel breve e nel lungo termine."};
+const CAT = [{"ambito": "Interagire con l'IA", "n": 1, "form": "Riconoscere il ruolo e l'influenza dell'IA in diversi contesti.", "cod": ["1.4"], "abi": ["consapevolezza di sé e sociale"], "att": ["curiosità", "senso di responsabilità"], "exp": ["Gli alunni sono in grado di identificare gli ambiti della vita quotidiana in cui sono presenti i diversi tipi di IA.", "Gli alunni fanno esempi di come i sistemi IA hanno influenzato le loro scelte ed esperienze a casa, a scuola o online.", "Gli alunni sono in grado di analizzare il modo in cui i sistemi IA possono plasmare le convinzioni e i comportamenti delle persone in qualità di consumatori, studenti, lavoratori e cittadini."]}, {"ambito": "Interagire con l'IA", "n": 2, "form": "Descrivere il modo in cui i sistemi IA svolgono le attività, utilizzando un linguaggio che analizzi e chiarisca le convinzioni errate più comuni.", "cod": ["1.3", "1.4"], "abi": ["comunicazione"], "att": ["capacità di riflessione", "senso di responsabilità"], "exp": ["Gli alunni sanno che l'IA è uno strumento non umano che produce output basati su pattern di dati e che non tiene conto del contesto e manca di un'autentica capacità di comprensione.", "Gli alunni descrivono accuratamente il modo in cui uno specifico strumento IA svolge un'attività al fine di analizzare le convinzioni errate più diffuse sul funzionamento dell'IA.", "Gli alunni spiegano come funzionano i diversi sistemi IA utilizzando un linguaggio che non attribuisca loro caratteristiche o capacità umane, consapevoli che la loro formulazione influisce sulla comprensione."]}, {"ambito": "Interagire con l'IA", "n": 3, "form": "Valutare se gli output dell'IA debbano essere accettati, modificati o rifiutati.", "cod": ["3.1", "3.2"], "abi": ["pensiero critico"], "att": ["senso di responsabilità"], "exp": ["Gli alunni comprendono i motivi per cui gli output generati dall'IA debbano essere controllati e sanno come verificare autonomamente i contenuti.", "Gli alunni verificano l'accuratezza e la pertinenza degli output generati dall'IA consultando fonti attendibili e tenendo conto delle aspettative legate alle specifiche attività.", "Gli alunni valutano gli output generati dall'IA e motivano la propria scelta quando decidono di utilizzarli, modificarli o scartarli."]}, {"ambito": "Interagire con l'IA", "n": 4, "form": "Analizzare in che modo i sistemi di IA predittiva forniscono raccomandazioni che possono orientare o limitare le prospettive.", "cod": ["1.1", "3.2", "4.1"], "abi": ["consapevolezza di sé e sociale"], "att": ["curiosità", "capacità di riflessione"], "exp": ["Gli alunni sanno che l'IA può utilizzare i dati relativi a un utente per fornirgli raccomandazioni o previsioni.", "Gli alunni riflettono sulle situazioni in cui i consigli generati dall'IA potrebbero essere utili oppure, al contrario, potrebbero sembrare troppo limitati o generici.", "Gli alunni soppesano i vantaggi e gli svantaggi dei sistemi IA che utilizzano i dati per plasmare l'accesso alle informazioni e riflettono su come ciò possa influenzare la visione della realtà, le idee o i comportamenti."]}, {"ambito": "Interagire con l'IA", "n": 5, "form": "Confrontare i modi in cui i sistemi IA consumano energia e risorse naturali.", "cod": ["1.5"], "abi": ["consapevolezza di sé e sociale"], "att": ["senso di responsabilità"], "exp": ["Gli alunni riconoscono che per far funzionare i computer e i sistemi IA sono necessarie diverse risorse.", "Gli alunni descrivono i diversi modi in cui l'IA ha un impatto sull'ambiente (ad esempio, produzione di hardware, sviluppo di data center, acqua, energia).", "Gli alunni analizzano il modo in cui le scelte individuali, insieme alle diverse decisioni di progettazione, implementazione o aziendali, possono influire sul consumo complessivo di energia e risorse da parte dell'IA."]}, {"ambito": "Interagire con l'IA", "n": 6, "form": "Spiegare in che modo l'IA potrebbe essere utilizzata per amplificare i pregiudizi sociali.", "cod": ["2.1", "2.5", "4.1"], "abi": ["pensiero critico", "consapevolezza di sé e sociale"], "att": ["empatia", "senso di responsabilità"], "exp": ["Gli alunni comprendono che nei dati utilizzati per addestrare l'IA possono essere presenti pregiudizi, i quali possono essere replicati quando gli esseri umani progettano, sviluppano e utilizzano i sistemi IA.", "Gli alunni spiegano in che modo dati o scelte di progettazione caratterizzati da bias (ad esempio, contenuti stereotipati, classificazioni errate, raccomandazioni non eque) possono indurre i sistemi IA a generare risultati ingiusti o distorti per determinati gruppi.", "Gli alunni analizzano il modo in cui persone, aziende o istituzioni possono creare e implementare sistemi IA per rispondere a interessi specifici e in cui questi sistemi possono plasmare opportunità, rappresentazioni o percezioni del pubblico."]}, {"ambito": "Interagire con l'IA", "n": 7, "form": "Analizzare in che misura l'uso di un sistema IA è in linea con i principi etici e i valori umani.", "cod": ["1.4", "4.1", "4.3"], "abi": ["pensiero critico", "capacità di risoluzione dei problemi", "consapevolezza di sé e sociale"], "att": ["capacità di riflessione", "senso di responsabilità"], "exp": ["Gli alunni riconoscono che l'uso etico dell'intelligenza artificiale dipende da una serie di fattori, tra cui la progettazione e lo sviluppo del sistema IA e le intenzioni dell'utente.", "Gli alunni individuano i casi in cui l'uso dell’IA potrebbe avere effetti o implicazioni indesiderati, diversi dagli obiettivi immediati di un utente.", "Gli alunni valutano l'uso dell'IA in base a diversi principi etici, tenendo conto dei compromessi e di chi potrebbe trarne beneficio o esserne svantaggiato."]}, {"ambito": "Creare con l'IA", "n": 1, "form": "Utilizzare i sistemi IA per trovare nuovi punti di vista e approcci basati su idee originali.", "cod": ["3.1"], "abi": ["creatività"], "att": ["innovatività", "adattabilità"], "exp": ["Gli alunni comprendono in che modo i diversi strumenti IA possono ampliare il loro modo di pensare o stimolare nuove idee.", "Gli alunni confrontano i suggerimenti generati dall'IA con le proprie idee durante un processo di brainstorming.", "Gli alunni combinano gli output generati dall'IA alle proprie idee in modo mirato, al fine di sviluppare soluzioni complete e approcci creativi."]}, {"ambito": "Creare con l'IA", "n": 2, "form": "Visualizzare, creare prototipi e combinare idee utilizzando diversi tipi di sistemi IA.", "cod": ["1.4"], "abi": ["collaborazione", "creatività"], "att": ["adattabilità", "curiosità"], "exp": ["Gli alunni utilizzano l'IA per generare un'immagine, una storia o un modello al fine di rappresentare un'idea.", "Gli alunni sperimentano gli strumenti IA (ad esempio, generatori di testo, immagini o musica) per sviluppare idee diversificate e produrre differenti risultati.", "Gli alunni selezionano e integrano i risultati di diversi sistemi IA per sviluppare, perfezionare o presentare un prodotto finale."]}, {"ambito": "Creare con l'IA", "n": 3, "form": "Indirizzare i sistemi di IA generativa per ottenere feedback, perfezionare i risultati e favorire la riflessione.", "cod": ["2.3", "3.3"], "abi": ["pensiero computazionale", "creatività"], "att": ["adattabilità", "innovatività"], "exp": ["Gli alunni sanno come indurre i sistemi IA a generare feedback accurati e risposte utili rispetto a una determinata idea.", "Gli alunni perfezionano il proprio lavoro attraverso scambi iterativi con l'IA, confrontando gli output con le proprie idee per stabilire cosa sia utile rispetto ai loro obiettivi.", "Gli alunni valutano in modo critico il modo in cui il feedback generato dall'IA influisce sulle loro idee, dopodiché riflettono su come vorrebbero utilizzare l'intelligenza artificiale nel loro processo creativo."]}, {"ambito": "Creare con l'IA", "n": 4, "form": "Analizzare in che modo l'IA può salvaguardare o violare l'autenticità dei contenuti e la proprietà intellettuale.", "cod": ["2.2"], "abi": ["capacità di risoluzione dei problemi", "consapevolezza di sé e sociale"], "att": ["empatia", "senso di responsabilità"], "exp": ["Gli alunni sanno che i contenuti generati dall'IA possono riutilizzare o copiare opere protette dalle leggi sulla proprietà intellettuale o sul copyright e comprendono le possibili implicazioni per le persone che hanno creato l'opera originale.", "Gli alunni riflettono sulle situazioni in cui, per un'attività creativa, è opportuno citare l'IA, ottenere l'autorizzazione a utilizzarla o evitarne l'uso e applicano queste scelte al proprio lavoro.", "Gli studenti valutano le implicazioni etiche degli output generati dall'IA per il lavoro creativo, distinguono tra ispirazione e riproduzione e spiegano in che modo il loro utilizzo dell'IA preserva l'autenticità e rispetta gli altri creatori."]}, {"ambito": "Gestire l'IA", "n": 1, "form": "Decidere se utilizzare i sistemi IA in base alla natura dell'attività.", "cod": ["3.1", "4.3"], "abi": ["pensiero computazionale", "capacità di risoluzione dei problemi"], "att": ["innovatività", "senso di responsabilità"], "exp": ["Gli alunni individuano diversi sistemi IA e le attività per cui sono stati progettati.", "Gli alunni utilizzano le loro conoscenze sull'IA per stabilire se quest'ultima sia uno strumento digitale appropriato per una specifica attività.", "Gli alunni stabiliscono se l'IA è lo strumento digitale giusto per una specifica attività confrontando la complessità di quest'ultima e la necessità di un giudizio umano con le implicazioni etiche dell'uso dell'intelligenza artificiale."]}, {"ambito": "Gestire l'IA", "n": 2, "form": "Scegliere un approccio all'intelligenza artificiale appropriato per una determinata attività facendo un confronto tra il modo in cui funzionano i diversi sistemi IA e ciò per cui sono più adatti.", "cod": ["1.2", "1.4"], "abi": ["pensiero computazionale", "capacità di risoluzione dei problemi"], "att": ["adattabilità", "curiosità"], "exp": ["Gli alunni sono consapevoli del fatto che alcuni tipi di sistemi IA possono essere programmati con regole specifiche (rule-based) per svolgere determinate attività, mentre altri possono apprendere schemi dai dati.", "Gli alunni identificano i vantaggi e gli svantaggi di un approccio rule-based e di un approccio di apprendimento automatico per risolvere un problema.", "Gli alunni valutano se l'IA rappresenta un approccio efficace per una determinata attività, prendendo in considerazione fattori come il contesto, la disponibilità e la qualità dei dati, l'efficienza, la trasparenza, i risultati desiderati e i potenziali impatti."]}, {"ambito": "Gestire l'IA", "n": 3, "form": "Scomporre un problema per determinare quando e in che modo i sistemi IA debbano essere utilizzati per automatizzare o potenziare lo svolgimento delle attività.", "cod": ["1.1", "3.1"], "abi": ["collaborazione", "pensiero computazionale", "capacità di risoluzione dei problemi"], "att": ["adattabilità", "innovatività"], "exp": ["Gli alunni identificano la tipologia di problema in questione e valutano se l'IA potrebbe contribuire a risolverlo.", "Gli alunni scompongono un problema nelle sue componenti e valutano in che modo l'IA potrebbe essere d'aiuto in fasi specifiche.", "Gli alunni assegnano consapevolmente le attività nell'ambito di un processo articolato in più fasi in base ai punti di forza umani appropriati e alle capacità pertinenti dell'IA."]}, {"ambito": "Gestire l'IA", "n": 4, "form": "Monitorare e valutare l'uso dell'IA durante un processo di risoluzione dei problemi.", "cod": ["4.1"], "abi": ["collaborazione", "capacità di risoluzione dei problemi"], "att": ["adattabilità", "capacità di riflessione", "senso di responsabilità"], "exp": ["Gli alunni riconoscono che, in merito all'uso dell'IA, é necessario prendere decisioni che favoriscano la responsabilità, l'apprendimento e l'equità.", "Gli alunni confrontano gli output dell'IA con i risultati desiderati e sanno quando indirizzare nuovamente i sistemi IA o migliorare gli output in autonomia.", "Gli alunni definiscono dei punti di controllo in base ai ruoli delle persone e dell'IA, monitorano i progressi rispetto ai criteri di successo e adeguano i ruoli di conseguenza."]}, {"ambito": "Plasmare l'IA", "n": 1, "form": "Indagare sul modo in cui un sistema IA è destinato a funzionare, sugli utenti per cui è stato progettato e sui suoi limiti.", "cod": ["1.2", "2.1"], "abi": ["comunicazione", "capacità di risoluzione dei problemi", "consapevolezza di sé e sociale"], "att": ["curiosità", "capacità di riflessione", "senso di responsabilità"], "exp": ["Gli alunni individuano le attività per cui sono stati progettati i diversi sistemi IA.", "Gli alunni descrivono la finalità, gli utenti previsti e i limiti di base di uno specifico strumento IA.", "Gli alunni valutano i punti di forza e i limiti di uno strumento IA, prendendo in considerazione il suo scopo, gli utenti a cui è destinato, i vincoli e i potenziali impatti."]}, {"ambito": "Plasmare l'IA", "n": 2, "form": "Valutare i sistemi IA utilizzando criteri definiti, risultati attesi, casi prova e feedback degli utenti.", "cod": ["1.2", "1.4"], "abi": ["collaborazione", "pensiero computazionale"], "att": ["adattabilità", "innovatività", "capacità di riflessione"], "exp": ["Gli alunni definiscono i criteri per stabilire se un sistema IA ha portato a termine un'attività.", "Gli alunni valutano le prestazioni di un sistema IA in relazione a un'attività, utilizzando criteri definiti e il feedback derivante da revisioni umane o da test di benchmarking.", "Gli alunni definiscono i propri criteri di valutazione per un sistema IA, confrontano le prestazioni su diversi input e utenti e utilizzano i risultati per proporre miglioramenti."]}, {"ambito": "Plasmare l'IA", "n": 3, "form": "Progettare sistemi IA prestando attenzione al modo in cui le fonti e la selezione di dati, nonché il flusso di informazioni, influenzano il comportamento e gli output.", "cod": ["1.2", "2.2", "2.4"], "abi": ["pensiero computazionale", "consapevolezza di sé e sociale"], "att": ["innovatività", "senso di responsabilità"], "exp": ["Gli alunni individuano esempi di dati che potrebbero essere utilizzati per addestrare i sistemi IA.", "Gli alunni confrontano l'importanza dei metodi di selezione e raccolta dei dati nei casi in cui l'IA viene utilizzata per prendere decisioni che riguardano altre persone.", "Gli alunni valutano in che modo le specifiche proprietà di un set di dati (ad esempio, dimensioni, caratteristiche, pregiudizi) influenzano le prestazioni e l'impatto di un modello IA."]}, {"ambito": "Plasmare l'IA", "n": 4, "form": "Migliorare i sistemi IA per affrontare e promuovere il benessere delle persone e i benefici per la società.", "cod": ["4.1", "4.2", "4.3"], "abi": ["pensiero computazionale", "capacità di risoluzione dei problemi", "consapevolezza di sé e sociale"], "att": ["empatia", "innovatività", "senso di responsabilità"], "exp": ["Gli alunni sono consapevoli del fatto che i sistemi IA possono essere progettati o adattati per supportare maggiormente le persone, le comunità e l'ambiente.", "Gli alunni propongono specifiche modifiche di progettazione per migliorare un sistema IA, sia per sé stessi che per gli altri.", "Fornendo le opportune motivazioni, gli alunni propongono miglioramenti da apportare a un sistema IA in base ai vincoli tecnici, alle considerazioni etiche e alle esigenze degli utenti."]}];
+const LV=['Base','Intermedio','Avanzato'];
+
+function catList(amb){ return CAT.filter(c=>c.ambito===amb); }
+function catFind(amb,n){ return CAT.find(c=>c.ambito===amb && c.n===Number(n)); }
+function conoscenzeText(c){ return c.cod.map(k=>k+': '+(KTXT[k]||'')).join('\n'); }
+function normName(s){ return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim(); }
+function frameworkDefinitions(raw, dict, officialNames=null){
+  let names = officialNames ? [...officialNames] : [];
+  if(!names.length){
+    const nr=normName(raw);
+    names=Object.keys(dict).filter(k=>nr.includes(normName(k)));
+  }
+  if(!names.length) return raw || '—';
+  return names.map(n=>`• ${n}: ${dict[n]||''}`).join('\n');
+}
+function cardText(c){
+  return ['AMBITO AILit',c.ambito,'',
+    'COMPETENZA',c.ambito+' '+c.n+': '+c.form,'',
+    'CONOSCENZE COLLEGATE',conoscenzeText(c),'',
+    'ABILITÀ COLLEGATE',c.abi.join(', '),'',
+    'ATTITUDINI COLLEGATE',c.att.join(', '),'',
+    'ASPETTATIVA · LIVELLO BASE',c.exp[0],'',
+    'ASPETTATIVA · LIVELLO INTERMEDIO',c.exp[1],'',
+    'ASPETTATIVA · LIVELLO AVANZATO',c.exp[2],'',
+    'Fonte: OECD / Unione europea (2026), Preparare gli studenti all\'era dell\'IA — AILit Framework, CC BY 4.0.',
+    'Conoscenze, competenza e aspettative sono riportate dal PDF italiano ufficiale; le definizioni di abilità e attitudini sono integrate dall\'app nel prompt di progettazione.'
+  ].join('\n');
+}
+function applyCat(c){
+  const precedente = $('competenza').value.trim();
+  const nuova = c.ambito+' '+c.n+': '+c.form;
+  if(precedente && precedente !== nuova) $('livello').value='';
+  $('ambito').value=c.ambito;
+  $('competenza').value=c.ambito+' '+c.n+': '+c.form;
+  $('conoscenze').value=conoscenzeText(c);
+  $('abilita').value=c.abi.join(', ');
+  $('attitudini').value=c.att.join(', ');
+  $('base').value=c.exp[0]; $('intermedia').value=c.exp[1]; $('avanzata').value=c.exp[2];
+  $('esBase').value=''; $('esIntermedia').value=''; $('esAvanzata').value='';
+  $('summary').classList.remove('hidden');
+  updateViews();
+}
+function fillComp(){
+  const amb=$('catAmbito').value, sel=$('catComp');
+  sel.innerHTML='';
+  if(!amb){ sel.innerHTML='<option value="">— scegli prima l\'ambito —</option>'; return; }
+  catList(amb).forEach(c=>{
+    const o=document.createElement('option'); o.value=c.n;
+    o.textContent=c.n+' · '+c.form; sel.appendChild(o);
+  });
+}
+const MODES={
+  file:{pane:'paneFile',btn:'mFile',help:"Carica la Competence Card salvata da Gemini o Gemini Notebook, in PDF, TXT o Markdown. L'app riconosce ambito, competenza, conoscenze, abilità, attitudini, le tre aspettative e i tre esempi «in classe»."},
+  testo:{pane:'paneTesto',btn:'mTesto',help:"Incolla la card prodotta dalla Gem EduGem AILit, o da qualunque chat. Vale lo stesso riconoscimento del file: le intestazioni in maiuscolo sono ciò che l'app cerca."},
+  catalogo:{pane:'paneCat',btn:'mCat',help:"Costruisci la card qui: scegli ambito e competenza e l'app la compila dal PDF ufficiale con enunciati integrali delle conoscenze, collegamenti ad abilità e attitudini e tre aspettative di progressione. Serve anche a riallineare una card già fatta."},
+  immagine:{pane:'paneImg',btn:'mImg',help:"Copia e incolla il testo dal Framework interattivo — in italiano o in inglese, basta il titolo. L'app riconosce di quale competenza si tratta e compila la card con i testi del PDF ufficiale, non con quelli del sito."}
+};
+function setMode(m){
+  Object.entries(MODES).forEach(([k,v])=>{
+    $(v.pane).classList.toggle('hidden',k!==m);
+    $(v.btn).classList.toggle('active',k===m);
+  });
+  $('modeHelp').textContent = MODES[m].help;
+}
+document.querySelectorAll('.mode').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));
+setMode('file');
+$('catAmbito').addEventListener('change',fillComp);
+$('catApply').addEventListener('click',()=>{
+  const c=catFind($('catAmbito').value,$('catComp').value);
+  if(!c){ status('Scegli prima ambito e competenza.','warn'); return; }
+  applyCat(c); status('Card compilata dal catalogo ufficiale: '+c.ambito+' '+c.n+'. Scegli il livello di progressione, poi passa al contesto.','ok');
+});
+$('catDownload').addEventListener('click',()=>{
+  const c=catFind($('catAmbito').value,$('catComp').value);
+  if(!c){ status('Scegli prima ambito e competenza.','warn'); return; }
+  const blob=new Blob([cardText(c)],{type:'text/plain;charset=utf-8'});
+  const a=document.createElement('a'); a.href=URL.createObjectURL(blob);
+  a.download='competence_card_'+c.ambito.replace(/[^A-Za-z]/g,'')+'_'+c.n+'.txt'; a.click(); URL.revokeObjectURL(a.href);
+});
+
+/* ---------- confronto card ↔ Framework ---------- */
+function key(s){ return (s||'').toLowerCase().replace(/[^a-zàèéìòù0-9]+/g,' ').replace(/\s+/g,' ').trim(); }
+function guessComp(){
+  const comp=$('competenza').value.trim(), ambField=$('ambito').value.trim();
+  const t=comp+' '+ambField;
+  const m=t.match(/(Interagire|Creare|Gestire|Plasmare)[^0-9]{0,30}(\d+)/i);
+  if(m){
+    const amb={interagire:"Interagire con l'IA",creare:"Creare con l'IA",gestire:"Gestire l'IA",plasmare:"Plasmare l'IA"}[m[1].toLowerCase()];
+    const byId=catFind(amb,m[2]);
+    if(byId) return byId;
+  }
+  const kc=key(comp.replace(/^(Interagire|Creare|Gestire|Plasmare)[^:]*[:\-–]?\s*/i,''));
+  if(!kc) return null;
+  const pool=ambField ? CAT.filter(c=>key(c.ambito)===key(ambField)) : CAT;
+  const exact=pool.find(c=>key(c.form)===kc);
+  if(exact) return exact;
+  const near=pool.filter(c=>kc.includes(key(c.form)) || key(c.form).includes(kc));
+  return near.length===1 ? near[0] : null;
+}
+function rowHtml(lab,mine,off){
+  const same = key(mine)===key(off) && key(mine)!=='';
+  const verdict = !key(mine) ? '<span class="diff">manca nella tua card</span>'
+    : same ? '<span class="same">coincide</span>' : '<span class="diff">differisce</span>';
+  let body = '';
+  if(!same) body = '<div class="mine"><b>la tua card:</b> '+escapeHtml(mine||'—')+'</div><div class="off"><b>Framework:</b> '+escapeHtml(off)+'</div>';
+  return '<div class="row"><span class="lab">'+lab+'</span> — '+verdict+body+'</div>';
+}
+$('cmpRun').addEventListener('click',()=>{
+  const c=guessComp();
+  const out=$('cmpOut');
+  if(!c){
+    out.innerHTML='<div class="row">Non riesco a riconoscere ambito e numero nella tua card. Passa al «Catalogo del Framework», scegli la competenza e confronta a vista.</div>';
+    out.classList.remove('hidden'); return;
+  }
+  let h='<div class="row"><span class="lab">Competenza riconosciuta</span> — '+escapeHtml(c.ambito+' '+c.n)+'</div>';
+  h+=rowHtml('Formulazione',$('competenza').value.replace(/^.*?\d+\s*[:\-–]\s*/,''),c.form);
+  h+=rowHtml('Aspettativa · livello Base',$('base').value,c.exp[0]);
+  h+=rowHtml('Aspettativa · livello Intermedio',$('intermedia').value,c.exp[1]);
+  h+=rowHtml('Aspettativa · livello Avanzato',$('avanzata').value,c.exp[2]);
+  h+=rowHtml('Abilità',$('abilita').value,c.abi.join(', '));
+  h+=rowHtml('Attitudini',$('attitudini').value,c.att.join(', '));
+  h+=rowHtml('Conoscenze',$('conoscenze').value,conoscenzeText(c));
+  h+='<div class="btns"><button id="cmpUse" class="ghost" type="button">Usa i testi ufficiali</button></div>';
+  h+='<div class="srcnote">Il confronto verifica i testi che entreranno nel prompt. Una sintesi può essere concettualmente corretta, ma non coincide con l’enunciato del Framework; «Usa i testi ufficiali» riallinea la card al catalogo interno.</div>';
+  out.innerHTML=h; out.classList.remove('hidden');
+  $('cmpUse').addEventListener('click',()=>{
+    applyCat(c);
+    $('catAmbito').value=c.ambito; fillComp(); $('catComp').value=String(c.n);
+    status('Card allineata ai testi ufficiali del Framework.','ok');
+  });
+});
+
+
+/* ---------- screenshot del Framework interattivo ---------- */
+const EN = {"Engage with AI": ["Recognise AI's role and influence in different contexts.", "Describe how AI systems perform tasks using language that addresses and clarifies common misconceptions.", "Evaluate whether AI outputs should be accepted, revised or rejected.", "Examine how predictive AI systems provide recommendations that can inform or limit perspectives.", "Compare how AI systems consume energy and natural resources.", "Explain how AI could be used to amplify societal biases.", "Analyse how well the use of an AI system aligns with ethical principles and human values."], "Create with AI": ["Use AI systems to explore new perspectives and approaches that build upon original ideas.", "Visualise, prototype and combine ideas using different types of AI systems.", "Direct generative AI systems to elicit feedback, refine results and support reflection.", "Analyse how AI can safeguard or violate content authenticity and intellectual property."], "Manage AI": ["Decide whether to use AI systems based on the nature of the task.", "Choose an appropriate AI approach for a task by comparing how different AI systems operate and what they are best suited to do.", "Decompose a problem to determine when and how AI systems should be used to automate or augment tasks.", "Monitor and evaluate AI use throughout a problem-solving process."], "Shape AI": ["Investigate how an AI system is intended to work, whom it is designed for and what its limitations are.", "Evaluate AI systems using defined criteria, expected outcomes, test cases and user feedback.", "Design AI systems with attention to how data sources, selection and information flow influence behaviour and outputs.", "Improve AI systems to address and promote human well-being and societal benefit."]};
+const EN2IT = {"Engage with AI": "Interagire con l'IA", "Create with AI": "Creare con l'IA", "Manage AI": "Gestire l'IA", "Shape AI": "Plasmare l'IA"};
+function enForm(amb,n){
+  const k=Object.keys(EN2IT).find(k=>EN2IT[k]===amb);
+  return (k && EN[k][n-1]) ? EN[k][n-1] : '';
+}
+/* identificazione diretta: "Engage with AI 7" / "Interagire con l'IA 7" */
+function directId(text){
+  const t=norm(text);
+  let m=t.match(/\b(Engage|Create|Manage|Shape)\s+(?:with\s+)?AI\s*(\d+)/i);
+  if(m){
+    const k=Object.keys(EN2IT).find(x=>x.toLowerCase().startsWith(m[1].toLowerCase()));
+    return catFind(EN2IT[k], m[2]);
+  }
+  m=t.match(/\b(Interagire|Creare|Gestire|Plasmare|Modellare|Interagisci|Crea)\b[^0-9]{0,30}?(\d+)/i);
+  if(m){
+    const w=m[1].toLowerCase();
+    const amb = w.startsWith('interagi')?"Interagire con l'IA" : (w.startsWith('cre')?"Creare con l'IA" : (w.startsWith('gest')?"Gestire l'IA":"Plasmare l'IA"));
+    return catFind(amb, m[2]);
+  }
+  return null;
+}
+
+const STOP=new Set(['della','delle','degli','dell','dello','come','sono','essere','questo','questa','quale','quali','viene','venga','possa','possono','misura','sistema','sistemi','utilizzo','usare','usata','usati','studenti','alunni','base','intermedio','avanzato','riferimento','conoscenza','competenze','atteggiamenti','scenario','apprendimento','intelligenza','artificiale',
+'with','from','that','they','them','this','these','those','their','what','when','which','while','learners','learner','system','systems','used','uses','using','know','knowledge','skills','attitudes','basic','intermediate','advanced','classroom','learning','scenario','reference','artificial','intelligence','across','different','about','into','more','than','should','would','could']);
+function toks(t){
+  return norm(t).toLowerCase()
+    .replace(/[^a-zàèéìòùç0-9\s]/g,' ')
+    .split(/\s+/).filter(w=>w.length>3 && !STOP.has(w));
+}
+function scoreAgainstCatalog(text){
+  const q=new Set(toks(text));
+  const codes=(text.match(/\b[1-4]\.\d\b/g)||[]);
+  return CAT.map(c=>{
+    const cands=[c.form, enForm(c.ambito,c.n)].filter(Boolean);
+    let score=0;
+    cands.forEach(f=>{
+      const ct=new Set(toks(f));
+      let hit=0; ct.forEach(w=>{ if(q.has(w)) hit++; });
+      score=Math.max(score, ct.size ? hit/ct.size : 0);
+    });
+    if(codes.length){
+      const same=codes.filter(k=>c.cod.includes(k)).length;
+      score += 0.5*(same/Math.max(codes.length,c.cod.length));
+    }
+    const amb=norm(text).toLowerCase();
+    if(/plasmare|modellare|shape ai/.test(amb) && c.ambito.startsWith('Plasmare')) score+=0.12;
+    if(/gestire|manage ai/.test(amb) && c.ambito.startsWith('Gestire')) score+=0.12;
+    if(/creare|crea con|create with/.test(amb) && c.ambito.startsWith('Creare')) score+=0.12;
+    if(/interagi|engage with/.test(amb) && c.ambito.startsWith('Interagire')) score+=0.12;
+    return {c,score};
+  }).sort((a,b)=>b.score-a.score);
+}
+function renderHits(text){
+  const box=$('imgHits');
+  if(!norm(text)){ box.innerHTML=''; status('Scrivi due o tre parole del titolo che leggi nello screenshot.','warn'); return; }
+  const direct=directId(text);
+  if(direct){
+    applyCat(direct);
+    $('catAmbito').value=direct.ambito; fillComp(); $('catComp').value=String(direct.n);
+    $('cmpBtns').classList.add('hidden'); $('cmpOut').classList.add('hidden');
+    box.innerHTML='<div class="cardline"><b>Competenza riconosciuta dal titolo</b><br>'+escapeHtml(direct.ambito+' '+direct.n+': '+direct.form)+'</div>';
+    status('Card compilata dai testi ufficiali del Framework: '+direct.ambito+' '+direct.n+'. Dal testo incollato ho preso solo l\'identificazione della competenza.','ok');
+    return;
+  }
+  const ranked=scoreAgainstCatalog(text).filter(r=>r.score>0.12).slice(0,3);
+  if(!ranked.length){
+    box.innerHTML='<div class="cardline">Non riconosco la competenza da questo testo. Prova con due parole più specifiche del titolo, oppure passa a «Costruiscila qui» e scegli dall\'elenco.</div>';
+    return;
+  }
+  const strong = ranked[0].score>=0.5 && (ranked.length===1 || ranked[0].score-ranked[1].score>0.2);
+  box.innerHTML = '<div class="cardline"><b>'+(strong?'Competenza riconosciuta':'Quale di queste è?')+'</b></div>' +
+    ranked.map((r,i)=>'<div class="cardline"><button class="ghost hitBtn" type="button" data-amb="'+escapeHtml(r.c.ambito)+'" data-n="'+r.c.n+'" style="text-align:left;width:100%">'
+      +escapeHtml(r.c.ambito+' '+r.c.n+': '+r.c.form)+'</button></div>').join('');
+  box.querySelectorAll('.hitBtn').forEach(b=>b.addEventListener('click',()=>{
+    const c=catFind(b.dataset.amb,b.dataset.n);
+    applyCat(c);
+    $('catAmbito').value=c.ambito; fillComp(); $('catComp').value=String(c.n);
+    $('cmpBtns').classList.add('hidden'); $('cmpOut').classList.add('hidden');
+    status('Card compilata dai testi ufficiali del Framework: '+c.ambito+' '+c.n+'. Dallo screenshot ho preso solo l\'identificazione della competenza.','ok');
+  }));
+}
+$('imgFind').addEventListener('click',()=>renderHits($('imgQuery').value));
+$('imgQuery').addEventListener('keydown',e=>{ if(e.key==='Enter' && (e.metaKey||e.ctrlKey)) renderHits($('imgQuery').value); });
+
+</script>
+</body>
+</html>
