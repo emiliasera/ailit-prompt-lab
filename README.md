@@ -3,7 +3,7 @@
 App per docenti: dall'evidenza in classe al prompt per progettare un'attività, sulle 19 competenze del framework AILit (OCSE e Unione europea, 2026).
 
 - **App:** https://emiliasera.github.io/ailit-prompt-lab/
-- **Versione:** 9.2 (15 dicembre 2026)
+- **Versione:** 9.3 (15 dicembre 2026)
 - **Autrice:** Emilia Sera, www.edugem.it
 
 ## Come si usa
@@ -21,7 +21,7 @@ I passi sono sei: punto di partenza, competenza, livello, classe e disciplina, c
 L'app è una finestra che scorre al suo interno, con i passi in alto e «Continua» sempre in vista:
 
 ```html
-<iframe src="https://emiliasera.github.io/ailit-prompt-lab/" title="AILit Prompt Lab" width="100%" height="900" style="position:relative;z-index:1;margin-left:max(-340px, min(0px, calc((1000px - 100vw) * 999)));width:max(100%, min(calc(100vw - 60px), calc((100vw - 1000px) * 999)));max-width:none;height:min(86vh, 960px);min-height:600px;border:1px solid #cfcfcb;border-radius:8px" loading="lazy" allow="clipboard-write"></iframe>
+<iframe src="https://emiliasera.github.io/ailit-prompt-lab/" title="AILit Prompt Lab" width="100%" height="900" style="margin-left:-4px;width:max(calc(100% + 4px), calc(100vw - 396px));max-width:none;height:min(86vh, 960px);min-height:600px;border:0" loading="lazy" allow="clipboard-write"></iframe>
 ```
 
 ## File
