@@ -266,6 +266,17 @@ aside b{font-size:15px}aside p{font-size:14px;line-height:1.35;color:var(--ink2)
 @media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}aside{position:static}}
 @media(max-width:640px){aside ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}aside li p{display:none}aside li{padding:8px 12px}}
 footer{border-top:1px solid var(--line);padding:14px 0 28px;font-size:14px;color:var(--ink2)}
+/* Nel blog: l'app riempie tutta la finestra, senza margini vuoti ai lati e in fondo */
+@media screen{
+.emb .wrap{max-width:none;margin:0;width:100%;padding:0 clamp(16px,2vw,32px)}
+.emb body{min-height:100vh;display:flex;flex-direction:column}
+.emb main{flex:1;align-items:stretch}.emb #col{display:flex;flex-direction:column}.emb .nav{margin-top:auto}
+.emb #col>section{padding-bottom:24px}
+.emb aside{align-self:start}.emb footer{padding:10px 0 12px}
+.emb .evs{grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr))}
+.emb .gri{grid-template-columns:repeat(auto-fill,minmax(min(100%,380px),1fr))}
+.emb .pz div{max-width:100ch}
+}
 footer p+p{margin-top:8px}footer a{color:inherit}footer details p{max-width:90ch}
 dialog{border:1px solid var(--line);border-radius:10px;padding:20px;max-width:360px;background:var(--bg);color:var(--ink)}
 dialog::backdrop{background:rgba(0,0,0,.45)}dialog div{display:flex;gap:10px;margin-top:16px}
