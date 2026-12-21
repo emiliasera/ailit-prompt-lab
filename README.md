@@ -3,7 +3,7 @@
 App per docenti: dall'evidenza in classe al prompt per progettare un'attività, sulle 19 competenze del framework AILit (OCSE e Unione europea, 2026).
 
 - **App:** https://emiliasera.github.io/ailit-prompt-lab/
-- **Versione:** 9.3 (15 dicembre 2026)
+- **Versione:** 9.4 (21 dicembre 2026)
 - **Autrice:** Emilia Sera, www.edugem.it
 
 ## Come si usa
